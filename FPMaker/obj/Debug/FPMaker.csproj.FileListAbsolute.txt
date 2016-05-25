@@ -1,0 +1,16 @@
+c:\users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\bin\Debug\FPMaker.exe.config
+c:\users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\bin\Debug\FPMaker.exe
+c:\users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\bin\Debug\FPMaker.pdb
+c:\users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\obj\Debug\FPMaker.csprojResolveAssemblyReference.cache
+c:\users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\obj\Debug\FPMaker.Properties.Resources.resources
+c:\users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\obj\Debug\FPMaker.csproj.GenerateResource.Cache
+c:\users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\obj\Debug\FPMaker.exe
+c:\users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\obj\Debug\FPMaker.pdb
+c:\users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\bin\Debug\af-ZA\FPMaker.resources.dll
+c:\users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\obj\Debug\af-ZA\FPMaker.resources.dll
+C:\Users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\obj\Debug\FPMaker.FormFhoto.resources
+C:\Users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\obj\Debug\FPMaker.FormFhoto.af-ZA.resources
+C:\Users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\bin\Debug\FPMaker.exe.manifest
+C:\Users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\bin\Debug\FPMaker.application
+C:\Users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\obj\Debug\FPMaker.exe.manifest
+C:\Users\b.hudgins\documents\visual studio 2013\Projects\FPMaker\FPMaker\obj\Debug\FPMaker.application

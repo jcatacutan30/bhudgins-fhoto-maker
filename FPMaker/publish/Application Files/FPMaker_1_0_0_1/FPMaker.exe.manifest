@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<asmv1:assembly xsi:schemaLocation="urn:schemas-microsoft-com:asm.v1 assembly.adaptive.xsd" manifestVersion="1.0" xmlns:asmv1="urn:schemas-microsoft-com:asm.v1" xmlns="urn:schemas-microsoft-com:asm.v2" xmlns:asmv2="urn:schemas-microsoft-com:asm.v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:co.v1="urn:schemas-microsoft-com:clickonce.v1" xmlns:asmv3="urn:schemas-microsoft-com:asm.v3" xmlns:dsig="http://www.w3.org/2000/09/xmldsig#" xmlns:co.v2="urn:schemas-microsoft-com:clickonce.v2">
+  <asmv1:assemblyIdentity name="FPMaker.exe" version="1.0.0.1" publicKeyToken="bafb0be1bc6ac36f" language="neutral" processorArchitecture="msil" type="win32" />
+  <application />
+  <entryPoint>
+    <assemblyIdentity name="FPMaker" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
+    <commandLine file="FPMaker.exe" parameters="" />
+  </entryPoint>
+  <trustInfo>
+    <security>
+      <applicationRequestMinimum>
+        <PermissionSet Unrestricted="true" ID="Custom" SameSite="site" />
+        <defaultAssemblyRequest permissionSetReference="Custom" />
+      </applicationRequestMinimum>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <!--
+          UAC Manifest Options
+          If you want to change the Windows User Account Control level replace the 
+          requestedExecutionLevel node with one of the following.
+
+        <requestedExecutionLevel  level="asInvoker" uiAccess="false" />
+        <requestedExecutionLevel  level="requireAdministrator" uiAccess="false" />
+        <requestedExecutionLevel  level="highestAvailable" uiAccess="false" />
+
+         If you want to utilize File and Registry Virtualization for backward 
+         compatibility then delete the requestedExecutionLevel node.
+    -->
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+  <dependency>
+    <dependentOS>
+      <osVersionInfo>
+        <os majorVersion="5" minorVersion="1" buildNumber="2600" servicePackMajor="0" />
+      </osVersionInfo>
+    </dependentOS>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="preRequisite" allowDelayedBinding="true">
+      <assemblyIdentity name="Microsoft.Windows.CommonLanguageRuntime" version="4.0.30319.0" />
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="FPMaker.exe" size="220072">
+      <assemblyIdentity name="FPMaker" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>lMplup+jT9UNW0USZ/iLASx7oZghoMT/Z6ZfD+AVTys=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="af-ZA\FPMaker.resources.dll" size="4096">
+      <assemblyIdentity name="FPMaker.resources" version="1.0.0.0" language="af-ZA" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>sd/lVSb7oRdaM2lMKZVs9BJoagb5+Km13F93OdSoodY=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <file name="FPMaker.exe.config" size="957">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>Bk4u+L/p+mes7G8aec63C3uRvSBy25DgjW9JHZPX8mU=</dsig:DigestValue>
+    </hash>
+  </file>
+<publisherIdentity name="CN=PH\b.hudgins" issuerKeyHash="bebebf03bf9468996a7d91e6dff0142d5463250c" /><Signature Id="StrongNameSignature" xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha256" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" /><DigestValue>cd+WEQ+orxmsjC9UpWHN2h/s+FzMLgzcfwOgdn3px3A=</DigestValue></Reference></SignedInfo><SignatureValue>VpRsot/eJfWmOyNA93io227r/yStjHm1z1xG9+w/wDrv+E86zuRpvBYAmZ4RiEgngAdcySbgbi7Bk+ZzkonWbh/QMXTB+/fzkzV8XGBStTEzcPosmHNNlBifFsgu0W16TOLBuQy01+42mx4nCVT6/QxLW0P2OvjDWKBukE9DcUA=</SignatureValue><KeyInfo Id="StrongNameKeyInfo"><KeyValue><RSAKeyValue><Modulus>6sDrpoikBDPITtBcFVAT+ZIuFxzPm17xd/1a/eWN6pqiG6FWEsPtkfQKY6CEBgbqvp92qE1Lg0ovnhQOdsiW6st4xIFfsPf50QV8XJ+GEL6P6Vw6Zz2kf+C+M/ybf3jcs0ewbalB+n1fFMvFIgdWbOvm006HAF57po8hzK7Qdmk=</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><msrel:RelData xmlns:msrel="http://schemas.microsoft.com/windows/rel/2005/reldata"><r:license xmlns:r="urn:mpeg:mpeg21:2003:01-REL-R-NS" xmlns:as="http://schemas.microsoft.com/windows/pki/2005/Authenticode"><r:grant><as:ManifestInformation Hash="70c7e97d76a0037fdc0c2ecc5cf8ec1fdacd61a5542f8cac19afa80f1196df71" Description="" Url=""><as:assemblyIdentity name="FPMaker.exe" version="1.0.0.1" publicKeyToken="bafb0be1bc6ac36f" language="neutral" processorArchitecture="msil" type="win32" /></as:ManifestInformation><as:SignedBy /><as:AuthenticodePublisher><as:X509SubjectName>CN=PH\b.hudgins</as:X509SubjectName></as:AuthenticodePublisher></r:grant><r:issuer><Signature Id="AuthenticodeSignature" xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha256" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" /><DigestValue>ez1q/PEdcwMGd6BkLYOKnxCPD41NeuTYljoFsKqPglc=</DigestValue></Reference></SignedInfo><SignatureValue>DkT459hpgpgBvgapsH4NWtlu7YyfJ9lBFMaPuKW0KW8Fkfe6be5ZFMlKuWo4ZUhh4hnzNMn76TTcYqmwbJRiL+hUi5/BcPiQNEDPptX0xZMF+P2qajMs4bUC8zQ82JHrQm3IYwc9qHLuuP/b5lNCJYzFkqskvdaIY5zXk2eohxk=</SignatureValue><KeyInfo><KeyValue><RSAKeyValue><Modulus>6sDrpoikBDPITtBcFVAT+ZIuFxzPm17xd/1a/eWN6pqiG6FWEsPtkfQKY6CEBgbqvp92qE1Lg0ovnhQOdsiW6st4xIFfsPf50QV8XJ+GEL6P6Vw6Zz2kf+C+M/ybf3jcs0ewbalB+n1fFMvFIgdWbOvm006HAF57po8hzK7Qdmk=</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><X509Data><X509Certificate>MIIByTCCATKgAwIBAgIQPvWivTf5ppVIIwbpvtfzYjANBgkqhkiG9w0BAQsFADAjMSEwHwYDVQQDHhgAUABIAFwAYgAuAGgAdQBkAGcAaQBuAHMwHhcNMTYwNTI0MDU0MTI3WhcNMTcwNTI0MTE0MTI3WjAjMSEwHwYDVQQDHhgAUABIAFwAYgAuAGgAdQBkAGcAaQBuAHMwgZ8wDQYJKoZIhvcNAQEBBQADgY0AMIGJAoGBAOrA66aIpAQzyE7QXBVQE/mSLhccz5te8Xf9Wv3ljeqaohuhVhLD7ZH0CmOghAYG6r6fdqhNS4NKL54UDnbIlurLeMSBX7D3+dEFfFyfhhC+j+lcOmc9pH/gvjP8m3943LNHsG2pQfp9XxTLxSIHVmzr5tNOhwBee6aPIcyu0HZpAgMBAAEwDQYJKoZIhvcNAQELBQADgYEAvmN3GVA3zo4/G0GdWvyN/fqXOWmDD1/C66tm6Hmo4JsLFjqNmSSVR2pyTtWWr5eZwlVoZ4EdXz4gXreZ4Q6h4XKzuzhMVj/QHBCNxadsv/meNj93ohb4ruV5hr6MjO4WMG3jEzAbrpMZXraoZM3qqZOLUOB0BBa1dVeRoXZ9nlY=</X509Certificate></X509Data></KeyInfo></Signature></r:issuer></r:license></msrel:RelData></KeyInfo></Signature></asmv1:assembly>
