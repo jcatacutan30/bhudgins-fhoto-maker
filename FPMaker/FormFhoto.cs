@@ -42,7 +42,6 @@ namespace FPMaker
             ImageProcess.PreviewFinish += PreviewFinishAction;
             ImageProcess.PreviewError += PreviewErrorAction;
             ImageProcess.GenerateComplete += GenerateComplete;
-            ImageProcess.GenerateError += GenerateError;
         }
 
         private void GenerateComplete(List<string> errs)
@@ -70,20 +69,6 @@ namespace FPMaker
                     MessageBox.Show("Generation completed but with errors:" + Environment.NewLine + Environment.NewLine + errstr);
                 }
 
-                Wait(false);
-            }
-        }
-
-        private void GenerateError(string err)
-        {
-            if (lblStatus.InvokeRequired)
-            {
-                ErrorHandler callback = new ErrorHandler(GenerateError);
-                this.Invoke(callback, new object[] { err });
-            }
-            else
-            {
-                MessageBox.Show("Generation Error!" + Environment.NewLine + err);
                 Wait(false);
             }
         }
@@ -331,6 +316,11 @@ namespace FPMaker
                 Task saveCurrent = new Task(() => ImageProcess.SaveCurrent(selectedProduct, selectedImageType, selectedLanguage, selectedUnit, saveFileDialog1.FileName));
                 saveCurrent.Start();
             }
+        }
+
+        private void trackLogoSize_ValueChanged(object sender, EventArgs e)
+        {
+            FPProperties.LogoSize = trackLogoSize.Value;
         }
     }
 }

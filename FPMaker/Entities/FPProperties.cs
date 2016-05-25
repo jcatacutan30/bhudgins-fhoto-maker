@@ -19,5 +19,6 @@ namespace FPMaker.Entities
 
         public static int LogoMarginTop = 20;
         public static int LogoMarginRight = 20;
+        public static int LogoSize = 100;
     }
 }

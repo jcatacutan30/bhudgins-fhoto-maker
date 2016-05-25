@@ -21,7 +21,6 @@ namespace FPMaker.Logic
         public static event PreviewHandler PreviewFinish;
         public static event ErrorHandler PreviewError;
         public static event StringListHandler GenerateComplete;
-        public static event ErrorHandler GenerateError;
 
         public static Image CreateImage(Product prod, ImageType imgType, Language lang, Unit un)
         {
@@ -45,12 +44,16 @@ namespace FPMaker.Logic
             // Add Logo
             using (Graphics gt = Graphics.FromImage(tmp))
             {
-                int left = tmp.Width - FPProperties.Logo.Width - FPProperties.LogoMarginRight;
+                int newW = Convert.ToInt32(FPProperties.Logo.Width * (FPProperties.LogoSize * .01));
+                int newH = Convert.ToInt32(FPProperties.Logo.Height * (FPProperties.LogoSize * .01));
+                Size newSize = new Size(newW, newH);
+
+                int left = tmp.Width - newW - FPProperties.LogoMarginRight;
                 int top = FPProperties.LogoMarginTop;
 
                 Point logoPos = new Point(left, top);
 
-                gt.DrawImage(FPProperties.Logo, logoPos);
+                gt.DrawImage(FPProperties.Logo, new Rectangle(logoPos, newSize), new Rectangle(Point.Empty, FPProperties.Logo.Size), GraphicsUnit.Pixel);
             }
 
             // Background Color

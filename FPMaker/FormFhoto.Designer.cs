@@ -57,6 +57,7 @@
             this.btnGenerate = new System.Windows.Forms.Button();
             this.progressGenerate = new System.Windows.Forms.ProgressBar();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.trackLogoSize = new System.Windows.Forms.TrackBar();
             this.btnReset = new System.Windows.Forms.Button();
             this.btnUpdatePreview = new System.Windows.Forms.Button();
             this.numMarginTop = new System.Windows.Forms.NumericUpDown();
@@ -75,6 +76,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictLogo)).BeginInit();
             this.groupBox3.SuspendLayout();
             this.groupBox4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.trackLogoSize)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numMarginTop)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numMarginRight)).BeginInit();
             this.SuspendLayout();
@@ -264,6 +266,7 @@
             // 
             // groupBox4
             // 
+            this.groupBox4.Controls.Add(this.trackLogoSize);
             this.groupBox4.Controls.Add(this.btnReset);
             this.groupBox4.Controls.Add(this.btnUpdatePreview);
             this.groupBox4.Controls.Add(this.numMarginTop);
@@ -276,6 +279,16 @@
             resources.ApplyResources(this.groupBox4, "groupBox4");
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.TabStop = false;
+            // 
+            // trackLogoSize
+            // 
+            resources.ApplyResources(this.trackLogoSize, "trackLogoSize");
+            this.trackLogoSize.Maximum = 100;
+            this.trackLogoSize.Minimum = 5;
+            this.trackLogoSize.Name = "trackLogoSize";
+            this.trackLogoSize.TickFrequency = 5;
+            this.trackLogoSize.Value = 100;
+            this.trackLogoSize.ValueChanged += new System.EventHandler(this.trackLogoSize_ValueChanged);
             // 
             // btnReset
             // 
@@ -369,6 +382,7 @@
             this.groupBox3.ResumeLayout(false);
             this.groupBox4.ResumeLayout(false);
             this.groupBox4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.trackLogoSize)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numMarginTop)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numMarginRight)).EndInit();
             this.ResumeLayout(false);
@@ -413,6 +427,7 @@
         private System.Windows.Forms.Button btnReset;
         private System.Windows.Forms.SaveFileDialog saveFileDialog1;
         private System.Windows.Forms.FolderBrowserDialog folderBrowserDialog1;
+        private System.Windows.Forms.TrackBar trackLogoSize;
     }
 }
 
