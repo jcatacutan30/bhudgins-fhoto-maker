@@ -8,8 +8,6 @@ namespace FPMaker.Entities
 {
     class Language
     {
-        public static Dictionary<string, Language> Languages = new Dictionary<string, Language>();
-
         public string Value { private set; get; }
         public string Text { private set; get; }
 
@@ -17,21 +15,6 @@ namespace FPMaker.Entities
         {
             Value = c;
             Text = n;
-        }
-
-        public static List<Language> GetLanguages()
-        {
-            return new List<Language>(Languages.Values);
-        }
-
-        public static void SetLanguages()
-        {
-            Languages.Add("EN", new Language("EN", "English"));
-            Languages.Add("DE", new Language("DE", "German"));
-            Languages.Add("JA", new Language("JA", "Japanese"));
-            Languages.Add("ES", new Language("ES", "Spanish"));
-            Languages.Add("FR", new Language("FR", "French"));
-            Languages.Add("IT", new Language("IT", "Italian"));
         }
     }
 }

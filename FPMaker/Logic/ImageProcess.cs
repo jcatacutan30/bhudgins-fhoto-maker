@@ -4,9 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Drawing;
-using FPMaker.Entities;
 using System.Drawing.Imaging;
 using System.IO;
+using FPMaker.Entities;
+using FPMaker.Model;
 
 namespace FPMaker.Logic
 {
@@ -22,10 +23,10 @@ namespace FPMaker.Logic
         public static event ErrorHandler PreviewError;
         public static event StringListHandler GenerateComplete;
 
-        public static Image CreateImage(Product prod, ImageType imgType, Language lang, Unit un)
+        public static Image CreateImage(Product prod, ProductColor color, ImageType imgType, Language lang, Unit un)
         {
             string imagefile = Properties.Settings.Default.ResourcePath + "/FP_Images/"
-                + prod.Value + "/" + un.Value + "/" + imgType.Value + ".png";
+                + prod.Value + "/" + un.Value + "/" + color.Value + "/" + imgType.Value + ".png";
 
             string textfile = Properties.Settings.Default.ResourcePath + "/FP_Images/"
                 + prod.Value + "/" + un.Value + "/Texts/" + imgType.Value + "_" + lang.Value + ".png";
@@ -68,7 +69,7 @@ namespace FPMaker.Logic
             return img;
         }
 
-        public static void CreatePreview(Product prod, ImageType imgType, Language lang, Unit un)
+        public static void CreatePreview(Product prod, ProductColor color, ImageType imgType, Language lang, Unit un)
         {
             try
             {
@@ -76,7 +77,7 @@ namespace FPMaker.Logic
 
                 using (Graphics g = Graphics.FromImage(preview))
                 {
-                    using (Image img = ImageProcess.CreateImage(prod, imgType, lang, un))
+                    using (Image img = ImageProcess.CreateImage(prod, color, imgType, lang, un))
                     {
                         g.DrawImage(img, new Rectangle(Point.Empty, preview.Size), new Rectangle(Point.Empty, img.Size), GraphicsUnit.Pixel);
                     }
@@ -100,24 +101,27 @@ namespace FPMaker.Logic
         {
             List<string> errors = new List<string>();
 
-            foreach (Language lang in Language.GetLanguages())
+            foreach (Language lang in Cache.Languages)
             {
-                foreach (Product prod in Product.GetProducts())
+                foreach (Product prod in Cache.Products)
                 {
-                    foreach (ImageType imgType in prod.AvailableImages.Values)
+                    foreach (ProductColor color in prod.AvailableColors)
                     {
-                        foreach (Unit un in prod.AvailableUnits.Values)
+                        foreach (ImageType imgType in prod.AvailableImages)
                         {
-                            try
+                            foreach (Unit un in prod.AvailableUnits[color.Value])
                             {
-                                Image img = CreateImage(prod, imgType, lang, un);
+                                try
+                                {
+                                    System.Drawing.Image img = CreateImage(prod, color, imgType, lang, un);
 
-                                string filename = prod.Value + "-" + un.Value + "-" + imgType.Value + "-" + lang.Value + ".jpg";
-                                img.Save(Path.Combine(savePath, filename));
-                            }
-                            catch (Exception e)
-                            {
-                                errors.Add(e.Message);
+                                    string filename = prod.Value + "-" + color.Value + "-" + un.Value + "-" + imgType.Value + "-" + lang.Value + ".jpg";
+                                    img.Save(Path.Combine(savePath, filename));
+                                }
+                                catch (Exception e)
+                                {
+                                    errors.Add(e.Message);
+                                }
                             }
                         }
                     }
@@ -129,7 +133,7 @@ namespace FPMaker.Logic
                 generateDone(errors);
         }
 
-        internal static Image ChangeImageColor(Image img, Color c)
+        internal static Image ChangeImageColor(Image img, System.Drawing.Color c)
         {
             Bitmap design = new Bitmap(img);
 
@@ -180,9 +184,9 @@ namespace FPMaker.Logic
             return tmp;
         }
 
-        internal static void SaveCurrent(Product prod, ImageType imgType, Language lang, Unit un, string fileName)
+        internal static void SaveCurrent(Product prod, ProductColor color, ImageType imgType, Language lang, Unit un, string fileName)
         {
-            using (Image img = ImageProcess.CreateImage(prod, imgType, lang, un))
+            using (Image img = ImageProcess.CreateImage(prod, color, imgType, lang, un))
             {
                 img.Save(fileName);
             }

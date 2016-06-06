@@ -40,6 +40,8 @@
             this.comboProducts = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.comboColor = new System.Windows.Forms.ComboBox();
             this.progressPreview = new System.Windows.Forms.ProgressBar();
             this.comboUnit = new System.Windows.Forms.ComboBox();
             this.label4 = new System.Windows.Forms.Label();
@@ -137,6 +139,8 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.label7);
+            this.groupBox1.Controls.Add(this.comboColor);
             this.groupBox1.Controls.Add(this.progressPreview);
             this.groupBox1.Controls.Add(this.comboUnit);
             this.groupBox1.Controls.Add(this.label4);
@@ -151,11 +155,25 @@
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.TabStop = false;
             // 
+            // label7
+            // 
+            resources.ApplyResources(this.label7, "label7");
+            this.label7.Name = "label7";
+            // 
+            // comboColor
+            // 
+            this.comboColor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboColor.FormattingEnabled = true;
+            resources.ApplyResources(this.comboColor, "comboColor");
+            this.comboColor.Name = "comboColor";
+            this.comboColor.SelectedIndexChanged += new System.EventHandler(this.comboColor_SelectedIndexChanged);
+            // 
             // progressPreview
             // 
             resources.ApplyResources(this.progressPreview, "progressPreview");
-            this.progressPreview.MarqueeAnimationSpeed = 20;
+            this.progressPreview.MarqueeAnimationSpeed = 10;
             this.progressPreview.Name = "progressPreview";
+            this.progressPreview.Step = 20;
             this.progressPreview.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
             // 
             // comboUnit
@@ -263,6 +281,7 @@
             resources.ApplyResources(this.progressGenerate, "progressGenerate");
             this.progressGenerate.MarqueeAnimationSpeed = 20;
             this.progressGenerate.Name = "progressGenerate";
+            this.progressGenerate.Step = 20;
             // 
             // groupBox4
             // 
@@ -428,6 +447,8 @@
         private System.Windows.Forms.SaveFileDialog saveFileDialog1;
         private System.Windows.Forms.FolderBrowserDialog folderBrowserDialog1;
         private System.Windows.Forms.TrackBar trackLogoSize;
+        private System.Windows.Forms.ComboBox comboColor;
+        private System.Windows.Forms.Label label7;
     }
 }
 

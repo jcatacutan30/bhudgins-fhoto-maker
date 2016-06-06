@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using FPMaker.Entities;
 using FPMaker.Logic;
+using FPMaker.Model;
 
 
 namespace FPMaker
@@ -18,14 +19,16 @@ namespace FPMaker
         public FormFhoto()
         {
             InitializeComponent();
-            Product.SetProducts();
-            Language.SetLanguages();
+            Database.LoadAll();
         }
 
         private void FormFepho_Load(object sender, EventArgs e)
         {
             comboProducts.DisplayMember = "Text";
             comboProducts.ValueMember = "Value";
+
+            comboColor.DisplayMember = "Text";
+            comboColor.ValueMember = "Value";
 
             comboLanguage.DisplayMember = "Text";
             comboLanguage.ValueMember = "Value";
@@ -35,6 +38,9 @@ namespace FPMaker
 
             comboUnit.DisplayMember = "Text";
             comboUnit.ValueMember = "Value";
+
+            FPProperties.PreviewSize = pictPreview.Size;
+            FPProperties.LogoPreviewSize = pictLogo.Size;
 
             LoadProductList();
             LoadLanguageList();
@@ -89,6 +95,22 @@ namespace FPMaker
             UpdatePreview();
         }
 
+        private void comboProducts_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadColorList((Product)comboProducts.SelectedItem);
+            LoadImageTypeList((Product)comboProducts.SelectedItem);
+        }
+
+        private void comboColor_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadUnitList((Product)comboProducts.SelectedItem, (ProductColor)comboColor.SelectedItem);
+        }
+
+        private void comboUnit_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            UpdatePreview();
+        }
+
         private void comboImage_SelectedIndexChanged(object sender, EventArgs e)
         {
             UpdatePreview();
@@ -99,172 +121,11 @@ namespace FPMaker
             UpdatePreview();
         }
 
-        private void comboUnit_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            UpdatePreview();
-        }
-
-        private void comboProducts_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            LoadImageTypeList((Product)comboProducts.SelectedItem);
-            LoadUnitList((Product)comboProducts.SelectedItem);
-        }
-
         private void btnLogo_Click(object sender, EventArgs e)
         {
             openFileDialog1.ShowDialog();
             pictLogo.Image = ImageProcess.PreviewLogo(openFileDialog1.FileName);
             UpdatePreview();
-        }
-
-        private void PreviewFinishAction(Image preview)
-        {
-            if (pictPreview.InvokeRequired)
-            {
-                PreviewHandler callback = new PreviewHandler(PreviewFinishAction);
-                this.Invoke(callback, new object[] { preview });
-            }
-            else
-            {
-                pictPreview.Image = preview;
-
-                lblStatus.Text = "Please select a product, type of feature photo and language to preview";
-                lblStatus.ForeColor = Color.Black;
-
-                pictPreview.ContextMenuStrip = ctxtmPreview;
-
-                Wait(false);
-            }
-        }
-
-        private void PreviewErrorAction(string err)
-        {
-            if (pictPreview.InvokeRequired)
-            {
-                ErrorHandler callback = new ErrorHandler(PreviewErrorAction);
-                this.Invoke(callback, new object[] { err });
-            }
-            else
-            {
-                pictPreview.Image = null;
-                lblStatus.Text = "Error creating preview image. Please check image template. " + err;
-                lblStatus.ForeColor = Color.Red;
-
-                Wait(false);
-            }
-        }
-
-        private void Wait(bool b)
-        {
-            if (b)
-            {
-                pictPreview.Enabled = false;
-                comboProducts.Enabled = false;
-                comboImage.Enabled = false;
-                comboLanguage.Enabled = false;
-                comboUnit.Enabled = false;
-                lblStatus.Visible = false;
-                progressPreview.Visible = true;
-
-                btnMainColor.Enabled = false;
-                btnTextColor.Enabled = false;
-                btnGenerate.Enabled = false;
-
-                btnLogo.Enabled = false;
-                btnClear.Enabled = false;
-                btnReset.Enabled = false;
-                btnUpdatePreview.Enabled = false;
-
-                numMarginRight.Enabled = false;
-                numMarginTop.Enabled = false;
-                progressGenerate.Style = ProgressBarStyle.Marquee;
-            }
-            else
-            {
-                pictPreview.Enabled = true;
-                comboProducts.Enabled = true;
-                comboImage.Enabled = true;
-                comboLanguage.Enabled = true;
-                comboUnit.Enabled = true;
-                lblStatus.Visible = true;
-                progressPreview.Visible = false;
-
-                btnMainColor.Enabled = true;
-                btnTextColor.Enabled = true;
-                btnGenerate.Enabled = true;
-
-                btnLogo.Enabled = true;
-                btnClear.Enabled = true;
-                btnReset.Enabled = true;
-                btnUpdatePreview.Enabled = true;
-
-                numMarginRight.Enabled = true;
-                numMarginTop.Enabled = true;
-                progressGenerate.Style = ProgressBarStyle.Blocks;
-            }
-        }
-
-        private void LoadLanguageList()
-        {
-            List<Language> langs = Language.GetLanguages();
-
-            foreach (Language lang in langs)
-            {
-                comboLanguage.Items.Add(lang);
-            }
-
-            comboLanguage.SelectedIndex = 0;
-        }
-
-        private void LoadProductList()
-        {
-            List<Product> products = Product.GetProducts();
-
-            foreach (Product p in products)
-            {
-                comboProducts.Items.Add(p);
-            }
-
-            comboProducts.SelectedIndex = 0;
-        }
-
-        private void LoadImageTypeList(Product p)
-        {
-            comboImage.Items.Clear();
-
-            foreach (ImageType imgt in p.GetImageTypes())
-            {
-                comboImage.Items.Add(imgt);
-            }
-
-            comboImage.SelectedIndex = 0;
-        }
-
-        private void LoadUnitList(Product p)
-        {
-            comboUnit.Items.Clear();
-
-            foreach (Unit un in p.GetUnits())
-            {
-                comboUnit.Items.Add(un);
-            }
-
-            comboUnit.SelectedIndex = 0;
-        }
-
-        private void UpdatePreview()
-        {
-            Wait(true);
-
-            pictPreview.ContextMenuStrip = null;
-
-            Product selectedProduct = (Product) comboProducts.SelectedItem;
-            ImageType selectedImageType = (ImageType) comboImage.SelectedItem;
-            Language selectedLanguage = (Language) comboLanguage.SelectedItem;
-            Unit selectedUnit = (Unit) comboUnit.SelectedItem;
-            
-            Task createPreview = new Task(() => ImageProcess.CreatePreview(selectedProduct, selectedImageType, selectedLanguage, selectedUnit));
-            createPreview.Start();
         }
 
         private void btnGenerate_Click(object sender, EventArgs e)
@@ -309,11 +170,12 @@ namespace FPMaker
             if (res == DialogResult.OK)
             {
                 Product selectedProduct = (Product)comboProducts.SelectedItem;
+                ProductColor selectedColor = (ProductColor)comboColor.SelectedItem;
                 ImageType selectedImageType = (ImageType)comboImage.SelectedItem;
                 Language selectedLanguage = (Language)comboLanguage.SelectedItem;
                 Unit selectedUnit = (Unit)comboUnit.SelectedItem;
 
-                Task saveCurrent = new Task(() => ImageProcess.SaveCurrent(selectedProduct, selectedImageType, selectedLanguage, selectedUnit, saveFileDialog1.FileName));
+                Task saveCurrent = new Task(() => ImageProcess.SaveCurrent(selectedProduct, selectedColor, selectedImageType, selectedLanguage, selectedUnit, saveFileDialog1.FileName));
                 saveCurrent.Start();
             }
         }
@@ -321,6 +183,181 @@ namespace FPMaker
         private void trackLogoSize_ValueChanged(object sender, EventArgs e)
         {
             FPProperties.LogoSize = trackLogoSize.Value;
+        }
+
+        #region Listeners
+
+            private void PreviewFinishAction(System.Drawing.Image preview)
+            {
+                if (pictPreview.InvokeRequired)
+                {
+                    PreviewHandler callback = new PreviewHandler(PreviewFinishAction);
+                    this.Invoke(callback, new object[] { preview });
+                }
+                else
+                {
+                    pictPreview.Image = preview;
+
+                    lblStatus.Text = "Please select a product, type of feature photo and language to preview";
+                    lblStatus.ForeColor = System.Drawing.Color.Black;
+
+                    pictPreview.ContextMenuStrip = ctxtmPreview;
+
+                    Wait(false);
+                }
+            }
+
+            private void PreviewErrorAction(string err)
+            {
+                if (pictPreview.InvokeRequired)
+                {
+                    ErrorHandler callback = new ErrorHandler(PreviewErrorAction);
+                    this.Invoke(callback, new object[] { err });
+                }
+                else
+                {
+                    pictPreview.Image = null;
+                    lblStatus.Text = "Error creating preview image. Please check image template. " + err;
+                    lblStatus.ForeColor = System.Drawing.Color.Red;
+
+                    Wait(false);
+                }
+            }
+
+        #endregion
+
+        private void Wait(bool b)
+        {
+            if (b)
+            {
+                pictPreview.Enabled = false;
+                comboProducts.Enabled = false;
+                comboColor.Enabled = false;
+                comboImage.Enabled = false;
+                comboLanguage.Enabled = false;
+                comboUnit.Enabled = false;
+                lblStatus.Visible = false;
+                progressPreview.Visible = true;
+
+                btnMainColor.Enabled = false;
+                btnTextColor.Enabled = false;
+                btnGenerate.Enabled = false;
+
+                btnLogo.Enabled = false;
+                btnClear.Enabled = false;
+                btnReset.Enabled = false;
+                btnUpdatePreview.Enabled = false;
+
+                numMarginRight.Enabled = false;
+                numMarginTop.Enabled = false;
+                progressGenerate.Style = ProgressBarStyle.Marquee;
+                trackLogoSize.Enabled = false;
+            }
+            else
+            {
+                pictPreview.Enabled = true;
+                comboProducts.Enabled = true;
+                comboColor.Enabled = true;
+                comboImage.Enabled = true;
+                comboLanguage.Enabled = true;
+                comboUnit.Enabled = true;
+                lblStatus.Visible = true;
+                progressPreview.Visible = false;
+
+                btnMainColor.Enabled = true;
+                btnTextColor.Enabled = true;
+                btnGenerate.Enabled = true;
+
+                btnLogo.Enabled = true;
+                btnClear.Enabled = true;
+                btnReset.Enabled = true;
+                btnUpdatePreview.Enabled = true;
+
+                numMarginRight.Enabled = true;
+                numMarginTop.Enabled = true;
+                progressGenerate.Style = ProgressBarStyle.Blocks;
+                trackLogoSize.Enabled = true;
+            }
+        }
+
+        private void LoadProductList()
+        {
+            foreach (Product p in Cache.Products)
+            {
+                comboProducts.Items.Add(p);
+            }
+
+            comboProducts.SelectedIndex = 0;
+        }
+
+        private void LoadImageTypeList(Product p)
+        {
+            comboImage.Items.Clear();
+
+            foreach (ImageType imgt in p.AvailableImages)
+            {
+                comboImage.Items.Add(imgt);
+            }
+
+            comboImage.SelectedIndex = 0;
+        }
+
+        private void LoadColorList(Product p)
+        {
+            comboColor.Items.Clear();
+
+            foreach (ProductColor color in p.AvailableColors)
+            {
+                comboColor.Items.Add(color);
+            }
+
+            comboColor.SelectedIndex = 0;
+        }
+
+        private void LoadUnitList(Product p, FPMaker.Entities.ProductColor c)
+        {
+            comboUnit.Items.Clear();
+
+            foreach (Unit un in p.AvailableUnits[c.Value])
+            {
+                comboUnit.Items.Add(un);
+            }
+
+            comboUnit.SelectedIndex = 0;
+        }
+
+        private void LoadLanguageList()
+        {
+            foreach (Language lang in Cache.Languages)
+            {
+                comboLanguage.Items.Add(lang);
+            }
+
+            comboLanguage.SelectedIndex = 0;
+        }
+
+        private void UpdatePreview()
+        {
+            Wait(true);
+
+            pictPreview.ContextMenuStrip = null;
+
+            Product selectedProduct = (Product) comboProducts.SelectedItem;
+            ProductColor selectedColor = (ProductColor)comboColor.SelectedItem;
+            ImageType selectedImageType = (ImageType) comboImage.SelectedItem;
+            Language selectedLanguage = (Language) comboLanguage.SelectedItem;
+            Unit selectedUnit = (Unit) comboUnit.SelectedItem;
+            
+            Task createPreview = new Task(() => ImageProcess.CreatePreview(selectedProduct, selectedColor, selectedImageType, selectedLanguage, selectedUnit));
+            createPreview.Start();
+        }
+
+        private void testButton_Click(object sender, EventArgs e)
+        {
+            if (comboProducts.Enabled)
+                Wait(true);
+            else
+                Wait(false);
         }
     }
 }
