@@ -16,6 +16,6 @@ namespace FPMaker.Model
         public static List<Product> Products = new List<Product>();
 
         public static Dictionary<string, Dictionary<string, List<string>>> AvailableProductColorsUnits = new Dictionary<string, Dictionary<string, List<string>>>();
-        public static Dictionary<string, List<string>> AvailableProductImages = new Dictionary<string, List<string>>();
+        public static Dictionary<string, Dictionary<int, string>> AvailableProductImages = new Dictionary<string, Dictionary<int, string>>();
     }
 }

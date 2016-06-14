@@ -9,9 +9,9 @@ namespace FPMaker.Entities
 {
     class FPProperties
     {
-        public static System.Drawing.Color SelectedColor = System.Drawing.Color.Red;
+        public static Color SelectedColor = System.Drawing.Color.Red;
         public static Image Logo = new Bitmap(10, 10);
-        public static System.Drawing.Color TextColor = System.Drawing.Color.Black;
+        public static Color TextColor = System.Drawing.Color.Black;
 
         public static Size PreviewSize = new Size(1, 1);
         public static Size LogoPreviewSize = new Size(110, 110);

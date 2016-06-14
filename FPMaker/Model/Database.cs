@@ -60,7 +60,7 @@ namespace FPMaker.Model
         
         public static void LoadAvailableProductImages()
         {
-            Connection connect = new Connection("SELECT ProductCode, ImageCode FROM `uv_product_images`");
+            Connection connect = new Connection("SELECT ProductCode, ImageCode, `Order` FROM `uv_product_images`");
             if (!connect.Reader.HasRows)
             {
                 connect.Close();
@@ -75,11 +75,12 @@ namespace FPMaker.Model
                 {
                     string pCode = reader["ProductCode"].ToString();
                     string iCode = reader["ImageCode"].ToString();
+                    int order = Convert.ToInt32(reader["Order"]);
 
                     if (!Cache.AvailableProductImages.ContainsKey(pCode))
-                        Cache.AvailableProductImages.Add(pCode, new List<string>());
+                        Cache.AvailableProductImages.Add(pCode, new Dictionary<int, string>());
 
-                    Cache.AvailableProductImages[pCode].Add(iCode);
+                    Cache.AvailableProductImages[pCode].Add(order, iCode);
                 }
                 catch (InvalidCastException)
                 {
@@ -109,11 +110,11 @@ namespace FPMaker.Model
                     string value = reader["ProductCode"].ToString();
                     string text = reader["ProductName"].ToString();
 
-                    List<ImageType> imgTypes = new List<ImageType>();
+                    Dictionary<int, ImageType> imgTypes = new Dictionary<int, ImageType>();
                     if (Cache.AvailableProductImages.ContainsKey(value))
                     {
-                        foreach (string imgCode in Cache.AvailableProductImages[value])
-                            imgTypes.Add(Cache.ImageTypes[imgCode]);
+                        foreach (KeyValuePair<int, string> img in Cache.AvailableProductImages[value])
+                            imgTypes.Add(img.Key, Cache.ImageTypes[img.Value]);
                     }
 
                     List<ProductColor> colors = new List<ProductColor>();

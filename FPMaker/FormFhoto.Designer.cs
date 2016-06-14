@@ -56,6 +56,7 @@
             this.pictColor = new System.Windows.Forms.PictureBox();
             this.pictLogo = new System.Windows.Forms.PictureBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.listGenProducts = new System.Windows.Forms.ListBox();
             this.btnGenerate = new System.Windows.Forms.Button();
             this.progressGenerate = new System.Windows.Forms.ProgressBar();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
@@ -193,6 +194,7 @@
             // 
             resources.ApplyResources(this.lblStatus, "lblStatus");
             this.lblStatus.Name = "lblStatus";
+            this.lblStatus.Click += new System.EventHandler(this.lblStatus_Click);
             // 
             // comboLanguage
             // 
@@ -263,11 +265,19 @@
             // 
             // groupBox3
             // 
+            this.groupBox3.Controls.Add(this.listGenProducts);
             this.groupBox3.Controls.Add(this.btnGenerate);
             this.groupBox3.Controls.Add(this.progressGenerate);
             resources.ApplyResources(this.groupBox3, "groupBox3");
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.TabStop = false;
+            // 
+            // listGenProducts
+            // 
+            this.listGenProducts.FormattingEnabled = true;
+            resources.ApplyResources(this.listGenProducts, "listGenProducts");
+            this.listGenProducts.Name = "listGenProducts";
+            this.listGenProducts.SelectionMode = System.Windows.Forms.SelectionMode.MultiExtended;
             // 
             // btnGenerate
             // 
@@ -282,6 +292,7 @@
             this.progressGenerate.MarqueeAnimationSpeed = 20;
             this.progressGenerate.Name = "progressGenerate";
             this.progressGenerate.Step = 20;
+            this.progressGenerate.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
             // 
             // groupBox4
             // 
@@ -449,6 +460,7 @@
         private System.Windows.Forms.TrackBar trackLogoSize;
         private System.Windows.Forms.ComboBox comboColor;
         private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.ListBox listGenProducts;
     }
 }
 

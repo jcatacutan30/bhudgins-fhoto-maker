@@ -39,6 +39,9 @@ namespace FPMaker
             comboUnit.DisplayMember = "Text";
             comboUnit.ValueMember = "Value";
 
+            listGenProducts.DisplayMember = "Text";
+            listGenProducts.ValueMember = "Value";
+
             FPProperties.PreviewSize = pictPreview.Size;
             FPProperties.LogoPreviewSize = pictLogo.Size;
 
@@ -135,7 +138,10 @@ namespace FPMaker
             if (res == DialogResult.OK)
             {
                 Wait(true);
-                Task generate = new Task(() => ImageProcess.GenerateFhotos(folderBrowserDialog1.SelectedPath));
+
+                List<Product> selectedProductsToGenerate =listGenProducts.SelectedItems.Cast<Product>().ToList();
+
+                Task generate = new Task(() => ImageProcess.GenerateFhotos(folderBrowserDialog1.SelectedPath, selectedProductsToGenerate));
                 generate.Start();
             }
         }
@@ -211,7 +217,7 @@ namespace FPMaker
             {
                 if (pictPreview.InvokeRequired)
                 {
-                    ErrorHandler callback = new ErrorHandler(PreviewErrorAction);
+                    StringHandler callback = new StringHandler(PreviewErrorAction);
                     this.Invoke(callback, new object[] { err });
                 }
                 else
@@ -241,7 +247,6 @@ namespace FPMaker
 
                 btnMainColor.Enabled = false;
                 btnTextColor.Enabled = false;
-                btnGenerate.Enabled = false;
 
                 btnLogo.Enabled = false;
                 btnClear.Enabled = false;
@@ -250,8 +255,13 @@ namespace FPMaker
 
                 numMarginRight.Enabled = false;
                 numMarginTop.Enabled = false;
-                progressGenerate.Style = ProgressBarStyle.Marquee;
                 trackLogoSize.Enabled = false;
+
+                listGenProducts.Enabled = false;
+                btnGenerate.Enabled = false;
+                btnGenerate.Visible = false;
+                progressGenerate.Visible = true;
+                
             }
             else
             {
@@ -266,7 +276,6 @@ namespace FPMaker
 
                 btnMainColor.Enabled = true;
                 btnTextColor.Enabled = true;
-                btnGenerate.Enabled = true;
 
                 btnLogo.Enabled = true;
                 btnClear.Enabled = true;
@@ -275,8 +284,12 @@ namespace FPMaker
 
                 numMarginRight.Enabled = true;
                 numMarginTop.Enabled = true;
-                progressGenerate.Style = ProgressBarStyle.Blocks;
                 trackLogoSize.Enabled = true;
+
+                listGenProducts.Enabled = true;
+                btnGenerate.Enabled = true;
+                btnGenerate.Visible = true;
+                progressGenerate.Visible = false;
             }
         }
 
@@ -285,16 +298,18 @@ namespace FPMaker
             foreach (Product p in Cache.Products)
             {
                 comboProducts.Items.Add(p);
+                listGenProducts.Items.Add(p);
             }
 
             comboProducts.SelectedIndex = 0;
+            listGenProducts.SelectedIndex = 0;
         }
 
         private void LoadImageTypeList(Product p)
         {
             comboImage.Items.Clear();
 
-            foreach (ImageType imgt in p.AvailableImages)
+            foreach (ImageType imgt in p.AvailableImages.Values)
             {
                 comboImage.Items.Add(imgt);
             }
@@ -358,6 +373,11 @@ namespace FPMaker
                 Wait(true);
             else
                 Wait(false);
+        }
+
+        private void lblStatus_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show(lblStatus.Text);
         }
     }
 }

@@ -1583,10 +1583,10 @@
     <value>NoControl</value>
   </data>
   <data name="progressPreview.Location" type="System.Drawing.Point, System.Drawing">
-    <value>23, 206</value>
+    <value>14, 206</value>
   </data>
   <data name="progressPreview.Size" type="System.Drawing.Size, System.Drawing">
-    <value>215, 23</value>
+    <value>236, 23</value>
   </data>
   <data name="progressPreview.TabIndex" type="System.Int32, mscorlib">
     <value>12</value>
@@ -1963,23 +1963,47 @@
   <data name="&gt;&gt;pictLogo.ZOrder" xml:space="preserve">
     <value>9</value>
   </data>
+  <data name="listGenProducts.ItemHeight" type="System.Int32, mscorlib">
+    <value>16</value>
+  </data>
+  <data name="listGenProducts.Location" type="System.Drawing.Point, System.Drawing">
+    <value>20, 30</value>
+  </data>
+  <data name="listGenProducts.Size" type="System.Drawing.Size, System.Drawing">
+    <value>224, 84</value>
+  </data>
+  <data name="listGenProducts.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="&gt;&gt;listGenProducts.Name" xml:space="preserve">
+    <value>listGenProducts</value>
+  </data>
+  <data name="&gt;&gt;listGenProducts.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ListBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;listGenProducts.Parent" xml:space="preserve">
+    <value>groupBox3</value>
+  </data>
+  <data name="&gt;&gt;listGenProducts.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="btnGenerate.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnGenerate.Location" type="System.Drawing.Point, System.Drawing">
-    <value>24, 46</value>
+    <value>20, 117</value>
   </data>
   <data name="btnGenerate.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 4, 2, 4</value>
   </data>
   <data name="btnGenerate.Size" type="System.Drawing.Size, System.Drawing">
-    <value>215, 32</value>
+    <value>225, 32</value>
   </data>
   <data name="btnGenerate.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
   </data>
   <data name="btnGenerate.Text" xml:space="preserve">
-    <value>Create Feature Photos</value>
+    <value>Generate Feature Photos</value>
   </data>
   <data name="&gt;&gt;btnGenerate.Name" xml:space="preserve">
     <value>btnGenerate</value>
@@ -1991,16 +2015,19 @@
     <value>groupBox3</value>
   </data>
   <data name="&gt;&gt;btnGenerate.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="progressGenerate.Location" type="System.Drawing.Point, System.Drawing">
-    <value>24, 88</value>
+    <value>18, 126</value>
   </data>
   <data name="progressGenerate.Size" type="System.Drawing.Size, System.Drawing">
-    <value>215, 23</value>
+    <value>226, 23</value>
   </data>
   <data name="progressGenerate.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
+  </data>
+  <data name="progressGenerate.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
   <data name="&gt;&gt;progressGenerate.Name" xml:space="preserve">
     <value>progressGenerate</value>
@@ -2012,13 +2039,13 @@
     <value>groupBox3</value>
   </data>
   <data name="&gt;&gt;progressGenerate.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="groupBox3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>13, 689</value>
+    <value>13, 668</value>
   </data>
   <data name="groupBox3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>263, 144</value>
+    <value>263, 165</value>
   </data>
   <data name="groupBox3.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
@@ -2063,7 +2090,7 @@
     <value>NoControl</value>
   </data>
   <data name="btnReset.Location" type="System.Drawing.Point, System.Drawing">
-    <value>129, 182</value>
+    <value>129, 174</value>
   </data>
   <data name="btnReset.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 4, 2, 4</value>
@@ -2093,7 +2120,7 @@
     <value>NoControl</value>
   </data>
   <data name="btnUpdatePreview.Location" type="System.Drawing.Point, System.Drawing">
-    <value>128, 222</value>
+    <value>128, 214</value>
   </data>
   <data name="btnUpdatePreview.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 4, 2, 4</value>
@@ -2120,7 +2147,7 @@
     <value>2</value>
   </data>
   <data name="numMarginTop.Location" type="System.Drawing.Point, System.Drawing">
-    <value>23, 233</value>
+    <value>23, 225</value>
   </data>
   <data name="numMarginTop.Size" type="System.Drawing.Size, System.Drawing">
     <value>68, 20</value>
@@ -2141,7 +2168,7 @@
     <value>3</value>
   </data>
   <data name="numMarginRight.Location" type="System.Drawing.Point, System.Drawing">
-    <value>23, 182</value>
+    <value>23, 174</value>
   </data>
   <data name="numMarginRight.Size" type="System.Drawing.Size, System.Drawing">
     <value>68, 20</value>
@@ -2168,7 +2195,7 @@
     <value>NoControl</value>
   </data>
   <data name="label6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>20, 214</value>
+    <value>20, 206</value>
   </data>
   <data name="label6.Size" type="System.Drawing.Size, System.Drawing">
     <value>63, 16</value>
@@ -2195,7 +2222,7 @@
     <value>True</value>
   </data>
   <data name="label5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>20, 163</value>
+    <value>20, 155</value>
   </data>
   <data name="label5.Size" type="System.Drawing.Size, System.Drawing">
     <value>71, 16</value>
@@ -2252,7 +2279,7 @@
     <value>12, 402</value>
   </data>
   <data name="groupBox4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>263, 281</value>
+    <value>263, 260</value>
   </data>
   <data name="groupBox4.TabIndex" type="System.Int32, mscorlib">
     <value>8</value>
@@ -2276,7 +2303,7 @@
     <value>293, 16</value>
   </metadata>
   <data name="saveFileDialog1.Filter" xml:space="preserve">
-    <value>PNG|*.png</value>
+    <value>Jpeg|*.jpg</value>
   </data>
   <metadata name="folderBrowserDialog1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>571, 17</value>
@@ -2285,7 +2312,7 @@
     <value>True</value>
   </metadata>
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>33</value>
+    <value>60</value>
   </metadata>
   <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
     <value>6, 16</value>

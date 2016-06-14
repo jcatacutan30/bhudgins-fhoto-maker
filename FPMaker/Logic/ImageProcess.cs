@@ -12,15 +12,14 @@ using FPMaker.Model;
 namespace FPMaker.Logic
 {
     public delegate void PreviewHandler(Image img);
-    public delegate void ErrorHandler(string err);
+    public delegate void StringHandler(string str);
     public delegate void EmptyHandler();
     public delegate void StringListHandler(List<string> list);
-
 
     class ImageProcess
     {
         public static event PreviewHandler PreviewFinish;
-        public static event ErrorHandler PreviewError;
+        public static event StringHandler PreviewError;
         public static event StringListHandler GenerateComplete;
 
         public static Image CreateImage(Product prod, ProductColor color, ImageType imgType, Language lang, Unit un)
@@ -89,40 +88,68 @@ namespace FPMaker.Logic
             }
             catch (Exception e)
             {
-                ErrorHandler previewError = PreviewError;
+                StringHandler previewError = PreviewError;
                 if (previewError != null)
                     previewError(e.Message);
             }
         }
 
-
-
-        public static void GenerateFhotos(string savePath)
+        public static void GenerateFhotos(string savePath, List<Product> prodsToGeneate)
         {
             List<string> errors = new List<string>();
 
             foreach (Language lang in Cache.Languages)
             {
-                foreach (Product prod in Cache.Products)
+                /*
+                List<Product> prodsToGeneate = new List<Product>(Cache.Products);
+
+                if (selectedProductToGenerate != "all")
+                {
+                    prodsToGeneate.Clear();
+
+                    foreach (Product prod in Cache.Products)
+                    {
+                        if (prod.Value == selectedProductToGenerate)
+                            prodsToGeneate.Add(prod);
+                    }
+                }
+                 * */
+
+                foreach (Product prod in prodsToGeneate)
                 {
                     foreach (ProductColor color in prod.AvailableColors)
                     {
-                        foreach (ImageType imgType in prod.AvailableImages)
+                        foreach (Unit un in prod.AvailableUnits[color.Value])
                         {
-                            foreach (Unit un in prod.AvailableUnits[color.Value])
+                            Dictionary<int, Image> combinedImages = new Dictionary<int, Image>();
+
+                            foreach (KeyValuePair<int, ImageType> imgType in prod.AvailableImages)
                             {
                                 try
                                 {
-                                    System.Drawing.Image img = CreateImage(prod, color, imgType, lang, un);
+                                    Image img = CreateImage(prod, color, imgType.Value, lang, un);
+                                    combinedImages.Add(imgType.Key, img);
 
-                                    string filename = prod.Value + "-" + color.Value + "-" + un.Value + "-" + imgType.Value + "-" + lang.Value + ".jpg";
-                                    img.Save(Path.Combine(savePath, filename));
+                                    if (!Directory.Exists(Path.Combine(savePath, prod.Value)))
+                                        Directory.CreateDirectory(Path.Combine(savePath, prod.Value));
+
+                                    string filename = prod.Value + "-" + color.Value + "-" + un.Value + "-" + imgType.Key + "-" + lang.Value + ".jpg";
+                                    img.Save(Path.Combine(savePath, prod.Value, filename), ImageFormat.Jpeg);
                                 }
                                 catch (Exception e)
                                 {
                                     errors.Add(e.Message);
                                 }
                             }
+
+                            Image combinedImage = CreateCombinedImage(combinedImages);
+                            combinedImages.Clear();
+
+                            if (!Directory.Exists(Path.Combine(savePath, "combined")))
+                                Directory.CreateDirectory(Path.Combine(savePath, "combined"));
+
+                            string combinedFilename = prod.Value + "-" + color.Value + "-" + un.Value + "-" + lang.Value + ".jpg";
+                            combinedImage.Save(Path.Combine(savePath, "combined", combinedFilename), ImageFormat.Jpeg);
                         }
                     }
                 }
@@ -131,6 +158,66 @@ namespace FPMaker.Logic
             StringListHandler generateDone = GenerateComplete;
             if (generateDone != null)
                 generateDone(errors);
+        }
+
+        internal static Image CreateCombinedImage(Dictionary<int, Image> images)
+        {
+            List<int> imageKeys = new List<int>(images.Keys);
+            imageKeys.Sort();
+
+            int maxHor = 3;
+            if (images.Count <= 4)
+                maxHor = 2;
+            
+            List<List<Image>> columns = new List<List<Image>>();
+            List<Image> items = new List<Image>();
+
+            foreach (int key in imageKeys)
+            {
+                items.Add(images[key]);
+
+                if (items.Count() == maxHor || key == imageKeys.Last())
+                {
+                    columns.Add(new List<Image>(items));
+                    items.Clear();
+                }
+            }
+
+            int comLength = 1600;
+            Image combined = new Bitmap(comLength, comLength);
+
+            using (Graphics g = Graphics.FromImage(combined))
+            {
+                int newComLength = comLength / maxHor;
+                int columnCtr = 0;
+                int initialPosY = (comLength - (columns.Count() * newComLength)) / 2;
+
+                g.FillRectangle(new SolidBrush(Color.White), new Rectangle(Point.Empty, new Size(comLength, comLength)));
+
+                // Create comlumn images
+                foreach (List<Image> group in columns)
+                {
+                    int posY = initialPosY + (newComLength * columnCtr);
+                    int posX = 0;
+                    if (group.Count() != maxHor)
+                        posX = (comLength - (group.Count() * newComLength)) / 2;
+
+                    int rowCtr = 0;
+
+                    foreach (Image img in group)
+                    {
+                        int rowX = posX + (newComLength * rowCtr);
+
+                        g.DrawImage(img, new Rectangle(new Point(rowX, posY), new Size(newComLength, newComLength)));
+
+                        rowCtr++;
+                    }
+
+                    columnCtr++;
+                }
+            }
+
+            return combined;
         }
 
         internal static Image ChangeImageColor(Image img, System.Drawing.Color c)
@@ -188,7 +275,7 @@ namespace FPMaker.Logic
         {
             using (Image img = ImageProcess.CreateImage(prod, color, imgType, lang, un))
             {
-                img.Save(fileName);
+                img.Save(fileName, ImageFormat.Jpeg);
             }
         }
     }

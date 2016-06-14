@@ -12,10 +12,10 @@ namespace FPMaker.Entities
         public string Value { private set; get; }
         public string Text { private set; get; }
         public List<ProductColor> AvailableColors { private set; get; }
-        public List<ImageType> AvailableImages { private set; get; }
+        public Dictionary<int, ImageType> AvailableImages { private set; get; }
         public Dictionary<string, List<Unit>> AvailableUnits { private set; get; }
 
-        public Product(string value, string text, List<ImageType> img, Dictionary<string, List<Unit>> unit, List<ProductColor> color)
+        public Product(string value, string text, Dictionary<int, ImageType> img, Dictionary<string, List<Unit>> unit, List<ProductColor> color)
         {
             Value = value;
             Text = text;
